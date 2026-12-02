@@ -31,7 +31,6 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/author-card | Apache-2.0 | License text 9 |
 | @haxtheweb/awesome-explosion | Apache-2.0 | License text 3 |
 | @haxtheweb/b-r | Apache-2.0 | License text 10 |
-| @haxtheweb/baseline-build-hax | Apache-2.0 | License text 3 |
 | @haxtheweb/beaker-broker | Apache-2.0 | License text 3 |
 | @haxtheweb/bibliography-builder | Apache-2.0 | License text 11 |
 | @haxtheweb/book-theme | Apache-2.0 | License text 12 |
@@ -165,7 +164,6 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/jwt-login | Apache-2.0 | License text 3 |
 | @haxtheweb/la-tex | Apache-2.0 | License text 57 |
 | @haxtheweb/lazy-image-helpers | Apache-2.0 | License text 4 |
-| @haxtheweb/lazy-import-discover | Apache-2.0 | License text 6 |
 | @haxtheweb/learn-two-theme | Apache-2.0 | License text 6 |
 | @haxtheweb/license-element | Apache-2.0 | License text 3 |
 | @haxtheweb/link-card-theme | Apache-2.0 | License text 9 |
@@ -223,10 +221,10 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/person-testimonial | Apache-2.0 | License text 3 |
 | @haxtheweb/place-holder | Apache-2.0 | License text 3 |
 | @haxtheweb/play-list | Apache-2.0 | License text 8 |
+| @haxtheweb/pocket-theme | Apache-2.0 | License text 5 |
 | @haxtheweb/polaris-theme | Apache-2.0 | License text 8 |
 | @haxtheweb/portal-launcher | Apache-2.0 | License text 6 |
 | @haxtheweb/post-card | Apache-2.0 | License text 10 |
-| @haxtheweb/pouch-db | Apache-2.0 | License text 6 |
 | @haxtheweb/primer-theme | Apache-2.0 | License text 69 |
 | @haxtheweb/privacy-choices | Apache-2.0 | License text 5 |
 | @haxtheweb/product-glance | Apache-2.0 | License text 10 |
@@ -252,7 +250,6 @@ The open-source license and copyright notices for every package in this build of
 | @haxtheweb/self-check | Apache-2.0 | License text 3 |
 | @haxtheweb/self-reflective-nudge | Apache-2.0 | License text 5 |
 | @haxtheweb/shadcn-theme | Apache-2.0 | License text 70 |
-| @haxtheweb/shadow-style | Apache-2.0 | License text 10 |
 | @haxtheweb/sheet-music | Apache-2.0 | License text 5 |
 | @haxtheweb/simple-autocomplete | Apache-2.0 | License text 4 |
 | @haxtheweb/simple-blog | Apache-2.0 | License text 3 |
@@ -343,6 +340,7 @@ The open-source license and copyright notices for every package in this build of
 | monaco-editor | MIT | License text 88 |
 | msr | MIT | License text 89 |
 | scrollable-component | MIT | License text 90 |
+| text-vide | MIT | no license file found in source package |
 | tslib | 0BSD | License text 91 |
 | web-dialog | MIT | no license file found in source package |
 | web-social-share | MIT | License text 92 |
@@ -593,7 +591,7 @@ Source files: LICENSE
 
 ### License text 3: Apache-2.0
 
-Used by @haxtheweb/a11y-carousel, @haxtheweb/a11y-collapse, @haxtheweb/a11y-compare-image, @haxtheweb/a11y-gif-player, @haxtheweb/a11y-menu-button, @haxtheweb/accent-card, @haxtheweb/aframe-player, @haxtheweb/awesome-explosion, @haxtheweb/baseline-build-hax, @haxtheweb/beaker-broker, @haxtheweb/bullet-check-list, @haxtheweb/chartist-render, @haxtheweb/citation-element, @haxtheweb/cms-hax, @haxtheweb/code-editor, @haxtheweb/code-sample, @haxtheweb/csv-render, @haxtheweb/deduping-fix, @haxtheweb/editable-table, @haxtheweb/elmsln-loading, @haxtheweb/es-global-bridge, @haxtheweb/fullscreen-behaviors, @haxtheweb/github-preview, @haxtheweb/grid-plate, @haxtheweb/h-a-x, @haxtheweb/hax-body, @haxtheweb/hax-body-behaviors, @haxtheweb/haxcms-elements, @haxtheweb/hex-picker, @haxtheweb/hexagon-loader, @haxtheweb/image-compare-slider, @haxtheweb/image-gallery, @haxtheweb/image-inspector, @haxtheweb/img-pan-zoom, @haxtheweb/img-view-modal, @haxtheweb/intersection-element, @haxtheweb/jwt-login, @haxtheweb/license-element, @haxtheweb/lorem-data, @haxtheweb/lrn-math, @haxtheweb/lrn-table, @haxtheweb/lrn-vocab, @haxtheweb/lrndesign-chart, @haxtheweb/lrndesign-imagemap, @haxtheweb/map-menu, @haxtheweb/media-behaviors, @haxtheweb/media-image, @haxtheweb/meme-maker, @haxtheweb/moment-element, @haxtheweb/multiple-choice, @haxtheweb/oer-schema, @haxtheweb/outline-designer, @haxtheweb/outline-player, @haxtheweb/paper-input-flagged, @haxtheweb/parallax-image, @haxtheweb/pdf-browser-viewer, @haxtheweb/person-testimonial, @haxtheweb/place-holder, @haxtheweb/progress-donut, @haxtheweb/q-r, @haxtheweb/radio-behaviors, @haxtheweb/responsive-grid, @haxtheweb/responsive-utility, @haxtheweb/schema-behaviors, @haxtheweb/self-check, @haxtheweb/simple-blog, @haxtheweb/simple-colors, @haxtheweb/simple-datetime, @haxtheweb/simple-modal, @haxtheweb/simple-picker, @haxtheweb/simple-search, @haxtheweb/simple-toast, @haxtheweb/stop-note, @haxtheweb/utils, @haxtheweb/video-player, @haxtheweb/wikipedia-query, @haxtheweb/word-count, @haxtheweb/wysiwyg-hax.
+Used by @haxtheweb/a11y-carousel, @haxtheweb/a11y-collapse, @haxtheweb/a11y-compare-image, @haxtheweb/a11y-gif-player, @haxtheweb/a11y-menu-button, @haxtheweb/accent-card, @haxtheweb/aframe-player, @haxtheweb/awesome-explosion, @haxtheweb/beaker-broker, @haxtheweb/bullet-check-list, @haxtheweb/chartist-render, @haxtheweb/citation-element, @haxtheweb/cms-hax, @haxtheweb/code-editor, @haxtheweb/code-sample, @haxtheweb/csv-render, @haxtheweb/deduping-fix, @haxtheweb/editable-table, @haxtheweb/elmsln-loading, @haxtheweb/es-global-bridge, @haxtheweb/fullscreen-behaviors, @haxtheweb/github-preview, @haxtheweb/grid-plate, @haxtheweb/h-a-x, @haxtheweb/hax-body, @haxtheweb/hax-body-behaviors, @haxtheweb/haxcms-elements, @haxtheweb/hex-picker, @haxtheweb/hexagon-loader, @haxtheweb/image-compare-slider, @haxtheweb/image-gallery, @haxtheweb/image-inspector, @haxtheweb/img-pan-zoom, @haxtheweb/img-view-modal, @haxtheweb/intersection-element, @haxtheweb/jwt-login, @haxtheweb/license-element, @haxtheweb/lorem-data, @haxtheweb/lrn-math, @haxtheweb/lrn-table, @haxtheweb/lrn-vocab, @haxtheweb/lrndesign-chart, @haxtheweb/lrndesign-imagemap, @haxtheweb/map-menu, @haxtheweb/media-behaviors, @haxtheweb/media-image, @haxtheweb/meme-maker, @haxtheweb/moment-element, @haxtheweb/multiple-choice, @haxtheweb/oer-schema, @haxtheweb/outline-designer, @haxtheweb/outline-player, @haxtheweb/paper-input-flagged, @haxtheweb/parallax-image, @haxtheweb/pdf-browser-viewer, @haxtheweb/person-testimonial, @haxtheweb/place-holder, @haxtheweb/progress-donut, @haxtheweb/q-r, @haxtheweb/radio-behaviors, @haxtheweb/responsive-grid, @haxtheweb/responsive-utility, @haxtheweb/schema-behaviors, @haxtheweb/self-check, @haxtheweb/simple-blog, @haxtheweb/simple-colors, @haxtheweb/simple-datetime, @haxtheweb/simple-modal, @haxtheweb/simple-picker, @haxtheweb/simple-search, @haxtheweb/simple-toast, @haxtheweb/stop-note, @haxtheweb/utils, @haxtheweb/video-player, @haxtheweb/wikipedia-query, @haxtheweb/word-count, @haxtheweb/wysiwyg-hax.
 
 Source files: LICENSE
 
@@ -1015,7 +1013,7 @@ Source files: LICENSE
 
 ### License text 5: Apache-2.0
 
-Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
+Used by @haxtheweb/a11y-footnote, @haxtheweb/ai-usage-license, @haxtheweb/arithmetic-drill, @haxtheweb/branching-scenario, @haxtheweb/chamfer-theme, @haxtheweb/crossword-puzzle, @haxtheweb/doodle-board, @haxtheweb/ecosystem-growth, @haxtheweb/ecosystem-theme, @haxtheweb/ecosystem-web, @haxtheweb/hax-app-installer, @haxtheweb/hax-consent-gate, @haxtheweb/hax-marketing-theme, @haxtheweb/hax-network-bar, @haxtheweb/ics-render, @haxtheweb/identify-hotspots, @haxtheweb/image-dropzone, @haxtheweb/instructional-cadence, @haxtheweb/lrndesign-sidenote, @haxtheweb/lti-launch, @haxtheweb/media-playlist, @haxtheweb/memory-match, @haxtheweb/mermaid-diagram, @haxtheweb/micro-game-base, @haxtheweb/night-draft-theme, @haxtheweb/numeric-question, @haxtheweb/pocket-theme, @haxtheweb/privacy-choices, @haxtheweb/radar-chart, @haxtheweb/reading-analysis, @haxtheweb/resume-theme, @haxtheweb/retro-tv, @haxtheweb/self-reflective-nudge, @haxtheweb/sheet-music, @haxtheweb/simple-pager, @haxtheweb/slide-deck, @haxtheweb/stat-tile, @haxtheweb/tableau-embed, @haxtheweb/vcf-render, @haxtheweb/vhs-blog-theme, @haxtheweb/web-baseline-status, @haxtheweb/word-search, @haxtheweb/writing-theme, @haxtheweb/wysiwyg96-theme.
 
 Source files: LICENSE
 
@@ -1226,7 +1224,7 @@ Source files: LICENSE
 
 ### License text 6: Apache-2.0
 
-Used by @haxtheweb/a11y-media-player, @haxtheweb/a11y-tabs, @haxtheweb/absolute-position-behavior, @haxtheweb/air-horn, @haxtheweb/anchor-behaviors, @haxtheweb/count-up, @haxtheweb/figure-label, @haxtheweb/full-width-image, @haxtheweb/git-corner, @haxtheweb/h5p-element, @haxtheweb/hal-9000, @haxtheweb/hax-iconset, @haxtheweb/hax-logo, @haxtheweb/haxor-slevin, @haxtheweb/html-block, @haxtheweb/json-outline-schema, @haxtheweb/lazy-import-discover, @haxtheweb/learn-two-theme, @haxtheweb/lunr-search, @haxtheweb/md-block, @haxtheweb/portal-launcher, @haxtheweb/pouch-db, @haxtheweb/relative-heading, @haxtheweb/retro-card, @haxtheweb/rich-text-editor, @haxtheweb/scroll-button, @haxtheweb/simple-colors-shared-styles, @haxtheweb/simple-fields, @haxtheweb/simple-icon-picker, @haxtheweb/simple-login, @haxtheweb/simple-popover, @haxtheweb/social-share-link, @haxtheweb/undo-manager, @haxtheweb/user-action, @haxtheweb/voice-recorder.
+Used by @haxtheweb/a11y-media-player, @haxtheweb/a11y-tabs, @haxtheweb/absolute-position-behavior, @haxtheweb/air-horn, @haxtheweb/anchor-behaviors, @haxtheweb/count-up, @haxtheweb/figure-label, @haxtheweb/full-width-image, @haxtheweb/git-corner, @haxtheweb/h5p-element, @haxtheweb/hal-9000, @haxtheweb/hax-iconset, @haxtheweb/hax-logo, @haxtheweb/haxor-slevin, @haxtheweb/html-block, @haxtheweb/json-outline-schema, @haxtheweb/learn-two-theme, @haxtheweb/lunr-search, @haxtheweb/md-block, @haxtheweb/portal-launcher, @haxtheweb/relative-heading, @haxtheweb/retro-card, @haxtheweb/rich-text-editor, @haxtheweb/scroll-button, @haxtheweb/simple-colors-shared-styles, @haxtheweb/simple-fields, @haxtheweb/simple-icon-picker, @haxtheweb/simple-login, @haxtheweb/simple-popover, @haxtheweb/social-share-link, @haxtheweb/undo-manager, @haxtheweb/user-action, @haxtheweb/voice-recorder.
 
 Source files: LICENSE
 
@@ -2070,7 +2068,7 @@ Source files: LICENSE
 
 ### License text 10: Apache-2.0
 
-Used by @haxtheweb/b-r, @haxtheweb/course-design, @haxtheweb/event-badge, @haxtheweb/file-system-broker, @haxtheweb/grade-book, @haxtheweb/i18n-manager, @haxtheweb/mark-the-words, @haxtheweb/page-break, @haxtheweb/post-card, @haxtheweb/product-glance, @haxtheweb/product-offering, @haxtheweb/replace-tag, @haxtheweb/shadow-style, @haxtheweb/simple-emoji, @haxtheweb/simple-toolbar, @haxtheweb/sorting-question, @haxtheweb/star-rating, @haxtheweb/unity-webgl, @haxtheweb/vocab-term.
+Used by @haxtheweb/b-r, @haxtheweb/course-design, @haxtheweb/event-badge, @haxtheweb/file-system-broker, @haxtheweb/grade-book, @haxtheweb/i18n-manager, @haxtheweb/mark-the-words, @haxtheweb/page-break, @haxtheweb/post-card, @haxtheweb/product-glance, @haxtheweb/product-offering, @haxtheweb/replace-tag, @haxtheweb/simple-emoji, @haxtheweb/simple-toolbar, @haxtheweb/sorting-question, @haxtheweb/star-rating, @haxtheweb/unity-webgl, @haxtheweb/vocab-term.
 
 Source files: LICENSE
 
