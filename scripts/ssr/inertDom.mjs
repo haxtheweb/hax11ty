@@ -1,5 +1,5 @@
 // Vendored, unmodified apart from this header, from
-// https://github.com/haxtheweb/haxcms-nodejs/blob/dbe8480c4612cb02e309a28a40e57bcd5d40a823/src/lib/ssr/inertDom.mjs
+// https://github.com/haxtheweb/haxcms-nodejs/blob/b6244e27e84466fc5010d8db81a217115efa8b89/src/lib/ssr/inertDom.mjs
 // (Apache-2.0, same as this repository). The kit is not in a published
 // @haxtheweb/haxcms-nodejs yet. When it ships, delete scripts/ssr/ kit files
 // and import it from the package instead.
@@ -80,6 +80,16 @@ export function installInertDom(target = globalThis) {
   const proto = g.HTMLElement && g.HTMLElement.prototype;
   if (!proto) {
     return;
+  }
+  // <html>: code that reads or marks it at import (a site's own theme
+  // keeping its era in a data- attribute, say) gets an element that keeps
+  // attributes and has the methods below. head and body stay absent: code
+  // that finds them takes the page to be a browser's
+  if (g.document && !g.document.documentElement) {
+    Object.defineProperty(g.document, "documentElement", {
+      value: new g.HTMLElement(),
+      configurable: true,
+    });
   }
   const method = (name, impl) => {
     if (!(name in proto)) {

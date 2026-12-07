@@ -1,5 +1,5 @@
 // Vendored, unmodified apart from this header, from
-// https://github.com/haxtheweb/haxcms-nodejs/blob/dbe8480c4612cb02e309a28a40e57bcd5d40a823/src/lib/ssr/renderTag.mjs
+// https://github.com/haxtheweb/haxcms-nodejs/blob/b6244e27e84466fc5010d8db81a217115efa8b89/src/lib/ssr/renderTag.mjs
 // (Apache-2.0, same as this repository). The kit is not in a published
 // @haxtheweb/haxcms-nodejs yet. When it ships, delete scripts/ssr/ kit files
 // and import it from the package instead.
@@ -160,7 +160,7 @@ export function fallbackMarkup(markup, tag, progressive) {
  * @param {{render: Function, html: Function}} lit lit's html and @lit-labs/ssr's render
  * @param {string} tag custom element tag name
  * @param {object} [demo] { properties, content } like a haxProperties demoSchema entry
- * @param {{primitives?: boolean, max?: number}} [options] primitives: prepend the primitive stylesheet
+ * @param {{primitives?: boolean, max?: number, renderInfo?: object}} [options] primitives: prepend the primitive stylesheet; renderInfo: passed to render (e.g. { elementRenderers: [shellStylesRenderer(LitElementRenderer)] })
  * @returns {Promise<{skipped?: string, html?: string, truncated?: boolean, progressive?: string|null, usedFallback?: boolean}>}
  */
 export async function renderTag(lit, tag, demo, options = {}) {
@@ -169,7 +169,9 @@ export async function renderTag(lit, tag, demo, options = {}) {
     return { skipped };
   }
   const { html, truncated } = await collectCapped(
-    lit.render(buildTemplate(lit.html, tag, demo)),
+    options.renderInfo
+      ? lit.render(buildTemplate(lit.html, tag, demo), options.renderInfo)
+      : lit.render(buildTemplate(lit.html, tag, demo)),
     options.max,
   );
   const progressive = await progressiveFallback(tag, demo);
