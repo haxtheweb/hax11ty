@@ -41,6 +41,23 @@ DirectoryIndex index.php index.html
   # served from its own vhost/docroot. .git stays readable on the server for
   # HAXcms tooling and site zip downloads. /.well-known/ stays reachable.
   RewriteRule "(^|/)\.(?!well-known(/|$))" - [F]
+  # A site's _config/ is public (cloned and published) but is never served
+  # raw here: readers get it through rendered pages and the site API, which
+  # anyone may read at site scope (GET x/api/v1/entities/{type}). The same
+  # rule haxcms-nodejs app.js applies; a static build copies it as files.
+  RewriteRule "(^|/)_config(/|$)" - [R=404,L]
+  # A site's _plugins/ holds its plugins' backend code, manifests and config;
+  # nothing in it is a static file. A plugin's front-end files are served by
+  # the plugin assets route (x/api/v1/plugins/<id>/assets/...).
+  RewriteRule "(^|/)_plugins(/|$)" - [R=404,L]
+  # A site's packaging and tooling files (Dockerfile, docker/, package.json,
+  # lockfiles, netlify.toml, the dev server config, and custom/'s own build
+  # tooling) are for git, site downloads, Docker and local development; no
+  # page loads them. They stay on disk and in the site repo, and are never
+  # served over HTTP. Only those exact places are matched: build/ (symlinked
+  # core), custom/build/ and files/ (uploads) keep files of the same names.
+  # The same rule as haxcms-nodejs isSitePackagingFileRequest.
+  RewriteRule "^(custom/)?(Dockerfile|package\.json|package-lock\.json|yarn\.lock)$|^(netlify\.toml|web-dev-server\.haxcms\.config\.cjs|custom/rollup\.config\.js)$|^docker(/|$)" - [R=404,L]
   # Set "protossl" to "s" if we were accessed via https://.  This is used later
   # if you enable "www." stripping or enforcement, in order to ensure that
   # you don't bounce between http and https.
@@ -102,17 +119,29 @@ DirectoryIndex index.php index.html
 </IfModule>
 # END HAXcms managed
 # Browser cache policy, the same as haxcms-nodejs. Build modules
-# (build/es6/...) are only replaced by a HAXcms upgrade, but their paths
-# carry no version, so they are reused for at most an hour: anything longer
-# lets a page mix old and new modules after an upgrade. Everything else
-# (site.json, page content, the component registry, theme and custom build
-# files, uploads) is revalidated on every use, so an edit or upgrade shows at
-# once; ETag/Last-Modified make that a 304. setifempty: responses that PHP
-# answers keep their own Cache-Control (no-store on the system API).
+# (build/es6/...) are cached for 30 days. Their paths carry no version, so a
+# page must never run modules from two deploys: the magic script (build.js,
+# revalidated on every use) carries a build ID that changes whenever any
+# built file does, and a browser that sees a new ID fetches the build files it
+# has again before using them (haxtheweb/issues#2961). The build rule is set
+# outright on files that exist, so a server-wide Expires rule cannot change
+# it; anything PHP answers under build/ keeps its own header. The magic
+# script (build.js, build-haxcms.js) is revalidated on every use, also set
+# outright: a server-wide Expires rule that cached it would hide a new build
+# ID. Everything else (site.json, page content, the component registry, theme
+# and custom build files, uploads) is revalidated on every use, so an edit or
+# upgrade shows at once; ETag/Last-Modified make that a 304. setifempty:
+# responses that PHP answers keep their own Cache-Control (no-store on the
+# system API).
 <IfModule mod_headers.c>
-  <If "%{REQUEST_URI} =~ m#(^|/)build/# && %{REQUEST_URI} !~ m#(^|/)(files|custom/build)/# && %{REQUEST_URI} !~ m#wc-registry(-graph)?\.json$#">
-    Header setifempty Cache-Control "public, max-age=3600"
+  <If "%{REQUEST_URI} =~ m#(^|/)build/# && %{REQUEST_URI} !~ m#(^|/)(files|custom/build)/# && %{REQUEST_URI} !~ m#wc-registry(-graph)?\.json$# && -f %{REQUEST_FILENAME}">
+    Header set Cache-Control "public, max-age=2592000"
+    Header unset Expires
   </If>
+  <ElseIf "%{REQUEST_URI} =~ m#(^|/)build(-haxcms)?\.js$# && -f %{REQUEST_FILENAME}">
+    Header set Cache-Control "public, max-age=0"
+    Header unset Expires
+  </ElseIf>
   <Else>
     Header setifempty Cache-Control "public, max-age=0"
   </Else>
