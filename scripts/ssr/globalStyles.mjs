@@ -1,5 +1,5 @@
 // Vendored, unmodified apart from this header, from
-// https://github.com/haxtheweb/haxcms-nodejs/blob/d2a85cb75777edbbd4fc62905f86cbfb169b9c6c/src/lib/ssr/globalStyles.mjs
+// https://github.com/haxtheweb/haxcms-nodejs/blob/a3b92318c355013f3e770b232d6407f2c0fe5614/src/lib/ssr/globalStyles.mjs
 // (Apache-2.0, same as this repository). The kit is not in a published
 // @haxtheweb/haxcms-nodejs yet. When it ships, delete scripts/ssr/ kit files
 // and import it from the package instead.
@@ -40,10 +40,21 @@ export function cssTextOf(styles) {
   return "";
 }
 
+// what compactCss copies as it is: a quoted string, an unquoted url(), whose
+// text may hold "/*", and an escape. A hex escape owns the one space after it.
+const VERBATIM =
+  /"[^"\\]*(?:\\[^][^"\\]*)*(?:"|$)|'[^'\\]*(?:\\[^][^'\\]*)*(?:'|$)|\burl\(\s*(?!["'\s])[^)\\]*(?:\\[^][^)\\]*)*(?:\)|$)|\\(?:[0-9a-f]{1,6}\s?|[^])/iy;
+const COMMENT = /\/\*[^]*?(?:\*\/|$)/y;
+const SPACE = /\s+/y;
+// a comment beside one of these separates nothing
+const DELIMITER = /[\s{};:,]/;
+
 /**
- * @description Drop comments and collapse runs of whitespace in one pass.
- * Quoted strings are copied as they are, so `content: "  "` keeps its spaces
- * and a comment marker inside a string is not treated as a comment.
+ * @description Drop comments and collapse runs of whitespace in one pass,
+ * leaving CSS that parses to the same rules. Quoted strings, url() and escapes
+ * are copied as they are, so `content: "  "` keeps its spaces and a comment
+ * marker inside a string is not treated as a comment. A comment that is all
+ * that keeps two tokens apart stays, empty.
  * @param {string} css
  * @returns {string}
  */
@@ -51,32 +62,45 @@ export function compactCss(css) {
   const text = String(css || "");
   let out = "";
   let i = 0;
+  // the last thing written is a collapsed space
+  let spaced = true;
+  const take = (pattern) => {
+    pattern.lastIndex = i;
+    const found = pattern.exec(text);
+    if (!found) {
+      return "";
+    }
+    i = pattern.lastIndex;
+    return found[0];
+  };
   while (i < text.length) {
-    const c = text[i];
-    if (c === '"' || c === "'") {
-      let end = i + 1;
-      while (end < text.length && text[end] !== c) {
-        end += text[end] === "\\" ? 2 : 1;
+    const kept = take(VERBATIM);
+    if (kept) {
+      out += kept;
+      spaced = false;
+    } else if (take(COMMENT)) {
+      if (
+        out &&
+        i < text.length &&
+        !spaced &&
+        !DELIMITER.test(out[out.length - 1]) &&
+        !DELIMITER.test(text[i])
+      ) {
+        out += "/**/";
       }
-      out += text.slice(i, end + 1);
-      i = end + 1;
-    } else if (c === "/" && text[i + 1] === "*") {
-      const close = text.indexOf("*/", i + 2);
-      i = close === -1 ? text.length : close + 2;
-    } else if (/\s/.test(c)) {
-      while (i < text.length && /\s/.test(text[i])) {
-        i += 1;
-      }
+    } else if (take(SPACE)) {
       // a comment between two runs of whitespace leaves one space, not two
-      if (!out.endsWith(" ")) {
+      if (!spaced) {
         out += " ";
+        spaced = true;
       }
     } else {
-      out += c;
+      out += text[i];
       i += 1;
+      spaced = false;
     }
   }
-  return out.trim();
+  return spaced ? out.trimEnd() : out;
 }
 
 /**
